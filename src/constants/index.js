@@ -1,4 +1,4 @@
-const types = [
+module.exports.types = [
     { type: 'Sedan' },
     { type: 'SUV' },
     { type: 'Hatchback' },
@@ -9,7 +9,7 @@ const types = [
     { type: 'Wagon' },
 ];
 
-const cars = [
+module.exports.cars = [
     {
         brand: 'Volvo',
         model: 'XC90',
@@ -20,7 +20,7 @@ const cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: 'SUV', // відповідає type з колекції types
+        typeId: '6a43a714eaab2dc3149966ee',
     },
     {
         brand: 'Toyota',
@@ -32,7 +32,7 @@ const cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: 'Sedan',
+        typeId: '6a43a714eaab2dc3149966ed',
     },
     {
         brand: 'BMW',
@@ -44,7 +44,7 @@ const cars = [
         gear_type: 'Automatic',
         new: false,
         logo: null,
-        typeId: 'SUV',
+        typeId: '6a43a714eaab2dc3149966ee',
     },
     {
         brand: 'Honda',
@@ -56,7 +56,7 @@ const cars = [
         gear_type: 'Manual',
         new: false,
         logo: null,
-        typeId: 'Hatchback',
+        typeId: '6a43a714eaab2dc3149966ef',
     },
     {
         brand: 'Mercedes-Benz',
@@ -68,7 +68,7 @@ const cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: 'Sedan',
+        typeId: '6a43a714eaab2dc3149966ed',
     },
     {
         brand: 'Ford',
@@ -80,7 +80,7 @@ const cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: 'Truck',
+        typeId: '6a43a714eaab2dc3149966f2',
     },
     {
         brand: 'Audi',
@@ -92,7 +92,7 @@ const cars = [
         gear_type: 'Automatic',
         new: false,
         logo: null,
-        typeId: 'Coupe',
+        typeId: '6a43a714eaab2dc3149966f0',
     },
     {
         brand: 'Tesla',
@@ -104,7 +104,7 @@ const cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: 'Sedan',
+        typeId: '6a43a714eaab2dc3149966ed',
     },
     {
         brand: 'Hyundai',
@@ -116,7 +116,7 @@ const cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: 'SUV',
+        typeId: '6a43a714eaab2dc3149966ee',
     },
     {
         brand: 'Chevrolet',
@@ -128,7 +128,7 @@ const cars = [
         gear_type: 'Manual',
         new: true,
         logo: null,
-        typeId: 'Convertible',
+        typeId: '6a43a714eaab2dc3149966f1',
     },
     {
         brand: 'Volkswagen',
@@ -140,7 +140,7 @@ const cars = [
         gear_type: 'Manual',
         new: false,
         logo: null,
-        typeId: 'Hatchback',
+        typeId: '6a43a714eaab2dc3149966ef',
     },
     {
         brand: 'Lexus',
@@ -152,7 +152,7 @@ const cars = [
         gear_type: 'Automatic',
         new: false,
         logo: null,
-        typeId: 'SUV',
+        typeId: '6a43a714eaab2dc3149966ee',
     },
     {
         brand: 'Porsche',
@@ -164,7 +164,7 @@ const cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: 'Coupe',
+        typeId: '6a43a714eaab2dc3149966f0',
     },
     {
         brand: 'Chrysler',
@@ -176,7 +176,7 @@ const cars = [
         gear_type: 'Automatic',
         new: false,
         logo: null,
-        typeId: 'Minivan',
+        typeId: '6a43a714eaab2dc3149966f3',
     },
     {
         brand: 'Mazda',
@@ -188,7 +188,7 @@ const cars = [
         gear_type: 'Automatic',
         new: false,
         logo: null,
-        typeId: 'SUV',
+        typeId: '6a43a714eaab2dc3149966ee',
     },
     {
         brand: 'Nissan',
@@ -200,7 +200,7 @@ const cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: 'Hatchback',
+        typeId: '6a43a714eaab2dc3149966ef',
     },
     {
         brand: 'Subaru',
@@ -212,7 +212,7 @@ const cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: 'Wagon',
+        typeId: '6a43a714eaab2dc3149966f4',
     },
     {
         brand: 'Jaguar',
@@ -224,7 +224,7 @@ const cars = [
         gear_type: 'Automatic',
         new: false,
         logo: null,
-        typeId: 'Convertible',
+        typeId: '6a43a714eaab2dc3149966f1',
     },
     {
         brand: 'Kia',
@@ -236,7 +236,7 @@ const cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: 'SUV',
+        typeId: '6a43a714eaab2dc3149966ee',
     },
     {
         brand: 'Fiat',
@@ -248,6 +248,6 @@ const cars = [
         gear_type: 'Manual',
         new: false,
         logo: null,
-        typeId: 'Hatchback',
+        typeId: '6a43a714eaab2dc3149966ef',
     },
 ];
