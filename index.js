@@ -1,30 +1,34 @@
+const path = require('path');
+const mongoose = require('mongoose');
 require('dotenv').config();
-// -------------------------
 const http = require('http');
-// -------------------------
-const db = require('./src/db/models/index');
+// ----------------------------------
 const app = require('./src/app');
-// -------------------------
+// ----------------------------------
+
+// Config data
+const env = process.env.NODE_ENV || 'development';
+const pathToConfig = path.resolve('src', 'config', `mongoConfig.js`);
+const config = require(pathToConfig)[env];
 
 // Create server with HTTP module
-const HOST_NAME = process.env.HOST_NAME || 'localhost';
 const PORT = process.env.PORT || 5000;
+const HOST = process.env.HOST_NAME || 'localhost';
 const server = http.createServer(app);
 
 // Check connection to DB
-const dbCheck = async () => {
-    try {
-        await db.sequelize.authenticate();
+mongoose
+    .connect(`mongodb://${config.host}:${config.port}/${config.dbName}`)
+    .then(() => {
         console.log(
-            `Connection to DB <<<${process.env.DB_NAME.toUpperCase()}>>> has been established successfully`,
+            `Connection to DB <<<${config.dbName.toUpperCase()}>>> has been established successfully`,
         );
-    } catch (error) {
+    })
+    .catch((error) => {
         console.error('Unable to connect to the database:', error.message);
-    }
-};
+    });
 
-dbCheck();
-
-server.listen(PORT, HOST_NAME, () => {
-    console.log(`Server is running on http://${HOST_NAME}:${PORT}`);
+// Start server
+server.listen(PORT, HOST, () => {
+    console.log(`Server is running on http://${HOST}:${PORT}`);
 });
