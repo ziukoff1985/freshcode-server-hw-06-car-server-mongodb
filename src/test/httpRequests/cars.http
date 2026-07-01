@@ -1,0 +1,59 @@
+### Get all cars (default pagination)
+GET http://localhost:5000/api/cars HTTP/1.1
+
+### Get all cars (custom pagination)
+GET http://localhost:5000/api/cars?page=1&results=2 HTTP/1.1
+
+### Get car by ID
+GET http://localhost:5000/api/cars/6a44fe886569e1f24a8aed04 HTTP/1.1
+
+### Create new car
+POST http://localhost:5000/api/cars HTTP/1.1
+Content-Type: application/json
+
+{
+    "brand": "New car brand",
+    "model": "New car model",
+    "year": 2000,
+    "color": "New car color",
+    "engine_type": "New car engine type",
+    "bodywork_type": "New car bodywork type",
+    "gear_type": "New car gear type",
+    "new": false,
+    "logo": null,
+    "type": "Truck"
+}
+
+### Update existing car (PUT)
+PUT  http://localhost:5000/api/cars HTTP/1.1
+Content-Type: application/json
+
+{
+    "id": "6a450777197fcedcb2524af1",
+    "brand": "New car brand 2222",
+    "model": "New car model 2222",
+    "year": 2026,
+    "color": "New car color 2222",
+    "engine_type": "New car engine type 2222",
+    "bodywork_type": "New car bodywork type 2222",
+    "gear_type": "New car gear type 2222",
+    "new": true,
+    "logo": null,
+    "type": "Truck"
+}
+
+### Patch car
+PATCH http://localhost:5000/api/cars/6a450777197fcedcb2524af1 HTTP/1.1
+Content-Type: application/json
+
+{
+    "brand": "Patched car brand",
+    "model": "Patched car model",
+    "year": 2023,
+    "type": "Wagon"
+}
+
+### Delete car
+DELETE http://localhost:5000/api/cars/6a4501906abfee1567ca2a13 HTTP/1.1
+
+### 

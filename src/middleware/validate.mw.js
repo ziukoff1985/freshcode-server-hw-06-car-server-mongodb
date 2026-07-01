@@ -4,7 +4,7 @@ function validateBody(schema) {
         try {
             const validatedBody = await schema.validate(body, {
                 abortEarly: false,
-                stripUnknown: true,
+                // stripUnknown: true,
             });
             req.body = validatedBody;
             next();

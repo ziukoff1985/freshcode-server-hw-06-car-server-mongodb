@@ -15,6 +15,7 @@ module.exports.PAGINATION_VALIDATION_SCHEMA = Yup.object().shape({
 
 // Entity schemas
 const NEW_CAR_VALIDATION_SCHEMA = Yup.object().shape({
+    // id: STRING_SCHEMA_NULLABLE,
     brand: STRING_SCHEMA_REQUIRED,
     model: STRING_SCHEMA_REQUIRED,
     year: NUMBER_SCHEMA_NULLABLE.min(1900).max(new Date().getFullYear()),
@@ -24,7 +25,7 @@ const NEW_CAR_VALIDATION_SCHEMA = Yup.object().shape({
     gear_type: STRING_SCHEMA_REQUIRED,
     new: BOOLEAN_SCHEMA_NULLABLE,
     logo: STRING_SCHEMA_NULLABLE,
-    typeId: STRING_SCHEMA_REQUIRED,
+    type: STRING_SCHEMA_REQUIRED,
 });
 
 const PATCH_CAR_VALIDATION_SCHEMA = Yup.object().shape({
@@ -41,9 +42,16 @@ const PATCH_CAR_VALIDATION_SCHEMA = Yup.object().shape({
 });
 
 const NEW_TYPE_VALIDATION_SCHEMA = Yup.object().shape({
-    type: STRING_SCHEMA.required(),
+    type: STRING_SCHEMA_REQUIRED,
 });
 
 const PATCH_TYPE_VALIDATION_SCHEMA = Yup.object().shape({
     type: STRING_SCHEMA_NULLABLE,
 });
+
+module.exports = {
+    NEW_CAR_VALIDATION_SCHEMA,
+    PATCH_CAR_VALIDATION_SCHEMA,
+    NEW_TYPE_VALIDATION_SCHEMA,
+    PATCH_TYPE_VALIDATION_SCHEMA,
+};
