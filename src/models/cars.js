@@ -15,7 +15,6 @@ const carsSchema = new Schema(
         },
         year: {
             type: Number,
-            // required: true,
             min: 1900,
             max: new Date().getFullYear(),
             default: new Date().getFullYear(),
@@ -38,7 +37,6 @@ const carsSchema = new Schema(
         },
         new: {
             type: Boolean,
-            // required: true,
             default: true,
         },
         logo: {
@@ -49,7 +47,6 @@ const carsSchema = new Schema(
             type: mongoose.Schema.Types.ObjectId,
             ref: 'Type',
             required: true,
-            // default: null,
         },
     },
     {

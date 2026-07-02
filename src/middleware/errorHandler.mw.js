@@ -20,6 +20,20 @@ const errorHandler = (err, req, res, next) => {
         return;
     }
 
+    if (err.code === 11000) {
+        const field = Object.keys(err.keyPattern)[0];
+        const value = err.keyValue[field];
+
+        return res.status(400).send({
+            errors: [
+                {
+                    title: 'Duplicate Error',
+                    detail: `${field} "${value}" already exists`,
+                },
+            ],
+        });
+    }
+
     res.status(err?.status ?? 500).send({
         errors: [
             {

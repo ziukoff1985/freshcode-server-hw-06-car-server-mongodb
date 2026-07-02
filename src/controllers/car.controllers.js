@@ -133,6 +133,8 @@ class CarController {
             }
 
             console.log(`Result is: ${JSON.stringify(car, null, 2)}`);
+
+            // For usability on frontend
             res.status(200).json({
                 data: car[0],
             });
