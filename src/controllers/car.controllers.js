@@ -111,6 +111,73 @@ class CarController {
         }
     }
 
+    async getCarByBrand(req, res, next) {
+        try {
+            const { limit, offset } = req.pagination;
+
+            const { brand } = req.query;
+
+            if (!brand) {
+                return next(createError(400, 'Brand query is required'));
+            }
+
+            const carByBrand = await Car.aggregate([
+                {
+                    $match: {
+                        brand: { $regex: new RegExp(brand, 'i') },
+                    },
+                },
+                {
+                    $lookup: {
+                        from: 'types',
+                        localField: 'typeId',
+                        foreignField: '_id',
+                        as: 'carType',
+                    },
+                },
+                {
+                    $unwind: '$carType',
+                },
+                {
+                    $project: {
+                        _id: 1,
+                        brand: 1,
+                        model: 1,
+                        year: 1,
+                        color: 1,
+                        engine_type: 1,
+                        bodywork_type: 1,
+                        gear_type: 1,
+                        new: 1,
+                        logo: 1,
+                        carType: '$carType.type',
+                    },
+                },
+                {
+                    $sort: {
+                        year: -1,
+                    },
+                },
+                {
+                    $skip: offset,
+                },
+                {
+                    $limit: limit,
+                },
+            ]);
+
+            if (!carByBrand.length) {
+                return next(createError(404, 'No cars found'));
+            }
+
+            console.log(`Result is: ${JSON.stringify(carByBrand, null, 2)}`);
+            res.status(200).json(carByBrand);
+        } catch (error) {
+            console.error(error.message);
+            next(error);
+        }
+    }
+
     async createCar(req, res, next) {
         try {
             const { body } = req;

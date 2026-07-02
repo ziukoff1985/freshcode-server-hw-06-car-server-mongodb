@@ -16,6 +16,10 @@ carsRouter
     .put(validateBody(NEW_CAR_VALIDATION_SCHEMA), carsController.updateCar);
 
 carsRouter
+    .route('/search-by-brand')
+    .get(paginate.paginateElements, carsController.getCarByBrand);
+
+carsRouter
     .route('/:id')
     .get(carsController.getCarById)
     .delete(carsController.deleteCar)

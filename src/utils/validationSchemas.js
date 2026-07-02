@@ -8,7 +8,7 @@ const NUMBER_SCHEMA_NULLABLE = Yup.number().nullable();
 const BOOLEAN_SCHEMA_NULLABLE = Yup.boolean().nullable();
 
 // Pagination
-module.exports.PAGINATION_VALIDATION_SCHEMA = Yup.object().shape({
+const PAGINATION_VALIDATION_SCHEMA = Yup.object().shape({
     limit: Yup.number().min(1).max(100).required(),
     offset: Yup.number().min(0).required(),
 });
@@ -50,6 +50,7 @@ const PATCH_TYPE_VALIDATION_SCHEMA = Yup.object().shape({
 });
 
 module.exports = {
+    PAGINATION_VALIDATION_SCHEMA,
     NEW_CAR_VALIDATION_SCHEMA,
     PATCH_CAR_VALIDATION_SCHEMA,
     NEW_TYPE_VALIDATION_SCHEMA,
