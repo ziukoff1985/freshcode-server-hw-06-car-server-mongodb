@@ -37,19 +37,18 @@ Content-Type: application/json
 }
 
 ### Patch car
-PATCH http://localhost:5000/api/cars/6a463b2d00922ab5616198f1 HTTP/1.1
+PATCH http://localhost:5000/api/cars/6a43ab925fde7b09b1e5ee19 HTTP/1.1
 Content-Type: application/json
 
 {
-    "brand": "Patched car brand",
-    "model": "Patched car model",
-    "year": 2026,
+    "brand": "Patched car brand 2",
+    "model": "Patched car model 2",
+    "year": 1985,
     "color": "Patched car color",
     "engine_type": "Patched car engine type",
     "bodywork_type": "Patched car bodywork type",
     "gear_type": "Patched car gear type",
     "new": true,
-    "logo": null,
     "type": "Wagon"
 }
 

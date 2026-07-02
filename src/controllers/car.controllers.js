@@ -184,7 +184,7 @@ class CarController {
 
     async createCar(req, res, next) {
         try {
-            const { body } = req;
+            const { body, file } = req;
 
             const type = await Type.findOne({ type: body.type });
             if (!type) {
@@ -196,8 +196,10 @@ class CarController {
                 typeId: type._id,
             });
 
-            console.log(`Result is: ${JSON.stringify(newCar, null, 2)}`);
-            res.status(201).json(newCar);
+            console.log(`Created car is: ${JSON.stringify(newCar, null, 2)}`);
+            res.status(201).json({
+                data: newCar,
+            });
         } catch (error) {
             console.error(error.message);
             next(error);
@@ -228,7 +230,9 @@ class CarController {
             console.log(
                 `Patched car is: ${JSON.stringify(updatedCar, null, 2)}`,
             );
-            res.status(200).json(updatedCar);
+            res.status(200).json({
+                data: updatedCar,
+            });
         } catch (error) {
             console.error(error.message);
             next(error);

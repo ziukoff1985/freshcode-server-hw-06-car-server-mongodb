@@ -2,10 +2,13 @@ const express = require('express');
 // -------------------------------
 const router = require('./routers/index');
 const { errorHandlers } = require('./middleware/index');
+const { staticPath } = require('./config/staticConfig');
 // -------------------------------
 
 const app = express();
 app.use(express.json());
+
+app.use(express.static(staticPath));
 
 app.use('/api', router);
 

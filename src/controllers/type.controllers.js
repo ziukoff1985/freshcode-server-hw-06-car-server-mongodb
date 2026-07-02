@@ -64,7 +64,9 @@ class TypeController {
             const newType = await Type.create(body);
 
             console.log(`Result is: ${JSON.stringify(newType, null, 2)}`);
-            res.status(201).json(newType);
+            res.status(201).json({
+                data: newType,
+            });
         } catch (error) {
             console.error(error.message);
             next(error);
@@ -93,7 +95,9 @@ class TypeController {
             console.log(
                 `Patched type is: ${JSON.stringify(updatedType, null, 2)}`,
             );
-            res.status(200).json(updatedType);
+            res.status(200).json({
+                data: updatedType,
+            });
         } catch (error) {
             console.error(error.message);
             next(error);
