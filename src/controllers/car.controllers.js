@@ -144,6 +144,44 @@ class CarController {
         }
     }
 
+    async getCarsStatsByType(req, res, next) {
+        try {
+            const stats = await Car.aggregate([
+                {
+                    $lookup: {
+                        from: 'types',
+                        localField: 'typeId',
+                        foreignField: '_id',
+                        as: 'typeInfo',
+                    },
+                },
+                { $unwind: '$typeInfo' },
+                {
+                    $group: {
+                        _id: '$typeInfo._id',
+                        type: { $first: '$typeInfo.type' },
+                        count: { $sum: 1 },
+                    },
+                },
+                {
+                    $project: {
+                        _id: 0,
+                        type: 1,
+                        count: 1,
+                    },
+                },
+            ]);
+
+            console.log(`Result is: ${JSON.stringify(stats, null, 2)}`);
+            res.status(200).json({
+                data: stats,
+            });
+        } catch (error) {
+            console.error(error.message);
+            next(error);
+        }
+    }
+
     async createCar(req, res, next) {
         try {
             const { body } = req;

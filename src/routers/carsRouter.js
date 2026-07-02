@@ -14,6 +14,8 @@ carsRouter
     .get(paginate.paginateElements, carsController.getAllCars)
     .post(validateBody(NEW_CAR_VALIDATION_SCHEMA), carsController.createCar);
 
+carsRouter.route('/stats/by-type').get(carsController.getCarsStatsByType);
+
 carsRouter
     .route('/:id')
     .get(carsController.getCarById)
