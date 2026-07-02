@@ -12,12 +12,15 @@ const carsRouter = Router();
 carsRouter
     .route('/')
     .get(paginate.paginateElements, carsController.getAllCars)
-    .post(validateBody(NEW_CAR_VALIDATION_SCHEMA), carsController.createCar)
-    .put(validateBody(NEW_CAR_VALIDATION_SCHEMA), carsController.updateCar);
+    .post(validateBody(NEW_CAR_VALIDATION_SCHEMA), carsController.createCar);
 
 carsRouter
     .route('/search-by-brand')
     .get(paginate.paginateElements, carsController.getCarByBrand);
+
+carsRouter
+    .route('/search-by-color')
+    .get(paginate.paginateElements, carsController.getCarByColor);
 
 carsRouter
     .route('/:id')

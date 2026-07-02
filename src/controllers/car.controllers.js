@@ -113,8 +113,6 @@ class CarController {
 
     async getCarByBrand(req, res, next) {
         try {
-            const { limit, offset } = req.pagination;
-
             const { brand } = req.query;
 
             if (!brand) {
@@ -153,17 +151,6 @@ class CarController {
                         carType: '$carType.type',
                     },
                 },
-                {
-                    $sort: {
-                        year: -1,
-                    },
-                },
-                {
-                    $skip: offset,
-                },
-                {
-                    $limit: limit,
-                },
             ]);
 
             if (!carByBrand.length) {
@@ -172,6 +159,60 @@ class CarController {
 
             console.log(`Result is: ${JSON.stringify(carByBrand, null, 2)}`);
             res.status(200).json(carByBrand);
+        } catch (error) {
+            console.error(error.message);
+            next(error);
+        }
+    }
+
+    async getCarByColor(req, res, next) {
+        try {
+            const { color } = req.query;
+
+            if (!color) {
+                return next(createError(400, 'Color query is required'));
+            }
+
+            const carByColor = await Car.aggregate([
+                {
+                    $match: {
+                        color: { $regex: new RegExp(color, 'i') },
+                    },
+                },
+                {
+                    $lookup: {
+                        from: 'types',
+                        localField: 'typeId',
+                        foreignField: '_id',
+                        as: 'carType',
+                    },
+                },
+                {
+                    $unwind: '$carType',
+                },
+                {
+                    $project: {
+                        _id: 1,
+                        brand: 1,
+                        model: 1,
+                        year: 1,
+                        color: 1,
+                        engine_type: 1,
+                        bodywork_type: 1,
+                        gear_type: 1,
+                        new: 1,
+                        logo: 1,
+                        carType: '$carType.type',
+                    },
+                },
+            ]);
+
+            if (!carByColor.length) {
+                return next(createError(404, 'No cars found'));
+            }
+
+            console.log(`Result is: ${JSON.stringify(carByColor, null, 2)}`);
+            res.status(200).json(carByColor);
         } catch (error) {
             console.error(error.message);
             next(error);
@@ -200,41 +241,6 @@ class CarController {
         }
     }
 
-    async updateCar(req, res, next) {
-        try {
-            const { id } = req.body;
-
-            const type = await Type.findOne({ type: req.body.type });
-            if (!type) {
-                return next(createError(404, 'Type not found'));
-            }
-
-            const updatedCar = await Car.findOneAndUpdate(
-                { _id: id },
-                {
-                    ...req.body,
-                    typeId: type._id,
-                },
-                { returnDocument: 'after' },
-            ).populate('typeId', 'type');
-
-            if (!updatedCar) {
-                return next(createError(404, 'Car not found'));
-            }
-
-            const carData = {
-                ...updatedCar.toObject(),
-                type: updatedCar.typeId.type,
-            };
-
-            console.log(`Updated car is: ${JSON.stringify(carData, null, 2)}`);
-            res.status(200).json(carData);
-        } catch (error) {
-            console.error(error.message);
-            next(error);
-        }
-    }
-
     async patchCar(req, res, next) {
         try {
             const { id } = req.params;
@@ -250,19 +256,16 @@ class CarController {
 
             const updatedCar = await Car.findOneAndUpdate({ _id: id }, body, {
                 returnDocument: 'after',
-            }).populate('typeId');
+            });
 
             if (!updatedCar) {
                 return next(createError(404, 'Car not found'));
             }
 
-            const carData = {
-                ...updatedCar.toObject(),
-                type: updatedCar.typeId.type,
-            };
-
-            console.log(`Patched car is: ${JSON.stringify(carData, null, 2)}`);
-            res.status(200).json(carData);
+            console.log(
+                `Patched car is: ${JSON.stringify(updatedCar, null, 2)}`,
+            );
+            res.status(200).json(updatedCar);
         } catch (error) {
             console.error(error.message);
             next(error);
