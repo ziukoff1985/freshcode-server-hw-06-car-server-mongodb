@@ -8,8 +8,24 @@ class CarController {
     async getAllCars(req, res, next) {
         try {
             const { limit, offset } = req.pagination;
+            const { brand, color } = req.query;
+
+            // Dynamic object for filteration
+            const filter = {};
+            if (brand) {
+                filter.brand = { $regex: brand, $options: 'i' };
+            }
+            if (color) {
+                filter.color = { $regex: color, $options: 'i' };
+            }
+
+            // Get total number of cars including filtered
+            const total = await Car.countDocuments(filter);
 
             const cars = await Car.aggregate([
+                {
+                    $match: filter,
+                },
                 {
                     $lookup: {
                         from: 'types',
@@ -54,7 +70,16 @@ class CarController {
             }
 
             console.log(`Result is: ${JSON.stringify(cars, null, 2)}`);
-            res.status(200).json(cars);
+
+            // Full info for usability on frontend
+            res.status(200).json({
+                data: cars,
+                meta: {
+                    total,
+                    limit,
+                    offset,
+                },
+            });
         } catch (error) {
             console.error(error.message);
             next(error);
@@ -64,6 +89,10 @@ class CarController {
     async getCarById(req, res, next) {
         try {
             const { id } = req.params;
+
+            if (!mongoose.Types.ObjectId.isValid(id)) {
+                return next(createError(400, 'Invalid Car ID format'));
+            }
 
             const car = await Car.aggregate([
                 {
@@ -104,115 +133,9 @@ class CarController {
             }
 
             console.log(`Result is: ${JSON.stringify(car, null, 2)}`);
-            res.status(200).json(car);
-        } catch (error) {
-            console.error(error.message);
-            next(error);
-        }
-    }
-
-    async getCarByBrand(req, res, next) {
-        try {
-            const { brand } = req.query;
-
-            if (!brand) {
-                return next(createError(400, 'Brand query is required'));
-            }
-
-            const carByBrand = await Car.aggregate([
-                {
-                    $match: {
-                        brand: { $regex: new RegExp(brand, 'i') },
-                    },
-                },
-                {
-                    $lookup: {
-                        from: 'types',
-                        localField: 'typeId',
-                        foreignField: '_id',
-                        as: 'carType',
-                    },
-                },
-                {
-                    $unwind: '$carType',
-                },
-                {
-                    $project: {
-                        _id: 1,
-                        brand: 1,
-                        model: 1,
-                        year: 1,
-                        color: 1,
-                        engine_type: 1,
-                        bodywork_type: 1,
-                        gear_type: 1,
-                        new: 1,
-                        logo: 1,
-                        carType: '$carType.type',
-                    },
-                },
-            ]);
-
-            if (!carByBrand.length) {
-                return next(createError(404, 'No cars found'));
-            }
-
-            console.log(`Result is: ${JSON.stringify(carByBrand, null, 2)}`);
-            res.status(200).json(carByBrand);
-        } catch (error) {
-            console.error(error.message);
-            next(error);
-        }
-    }
-
-    async getCarByColor(req, res, next) {
-        try {
-            const { color } = req.query;
-
-            if (!color) {
-                return next(createError(400, 'Color query is required'));
-            }
-
-            const carByColor = await Car.aggregate([
-                {
-                    $match: {
-                        color: { $regex: new RegExp(color, 'i') },
-                    },
-                },
-                {
-                    $lookup: {
-                        from: 'types',
-                        localField: 'typeId',
-                        foreignField: '_id',
-                        as: 'carType',
-                    },
-                },
-                {
-                    $unwind: '$carType',
-                },
-                {
-                    $project: {
-                        _id: 1,
-                        brand: 1,
-                        model: 1,
-                        year: 1,
-                        color: 1,
-                        engine_type: 1,
-                        bodywork_type: 1,
-                        gear_type: 1,
-                        new: 1,
-                        logo: 1,
-                        carType: '$carType.type',
-                    },
-                },
-            ]);
-
-            if (!carByColor.length) {
-                return next(createError(404, 'No cars found'));
-            }
-
-            console.log(`Result is: ${JSON.stringify(carByColor, null, 2)}`);
-            res.status(200).json(carByColor);
+            res.status(200).json({
+                data: car[0],
+            });
         } catch (error) {
             console.error(error.message);
             next(error);

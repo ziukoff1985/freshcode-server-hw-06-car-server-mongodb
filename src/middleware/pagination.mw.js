@@ -4,7 +4,7 @@ module.exports.paginateElements = async (req, res, next) => {
     const { page, results } = req.query;
 
     const defaultPagination = {
-        limit: 10,
+        limit: 5,
         offset: 0,
     };
 

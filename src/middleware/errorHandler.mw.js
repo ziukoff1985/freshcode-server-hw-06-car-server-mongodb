@@ -24,7 +24,6 @@ const errorHandler = (err, req, res, next) => {
         errors: [
             {
                 title: err?.message ?? 'Internal Server Error',
-                detail: err?.errors ?? null,
             },
         ],
     });
