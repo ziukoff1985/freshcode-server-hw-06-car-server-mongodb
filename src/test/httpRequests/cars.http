@@ -7,11 +7,11 @@ GET http://localhost:5000/api/cars?page=5&results=3 HTTP/1.1
 ### Get car by ID
 GET http://localhost:5000/api/cars/6a43ab925fde7b09b1e5ee1b HTTP/1.1
 
-### Get car by Brand
+### Get cars by Brand
 GET http://localhost:5000/api/cars?brand=Kia HTTP/1.1
 Content-Type: application/json
 
-### Get car by Color
+### Get cars by Color
 GET http://localhost:5000/api/cars?color=blue HTTP/1.1
 Content-Type: application/json
 
@@ -24,7 +24,7 @@ POST http://localhost:5000/api/cars HTTP/1.1
 Content-Type: application/json
 
 {
-    "brand": 1,
+    "brand": "New car brand",
     "model": "New car model",
     "year": 1900,
     "color": "New car color",
@@ -37,20 +37,12 @@ Content-Type: application/json
 }
 
 ### Patch car
-PATCH http://localhost:5000/api/cars/6a43ab925fde7b09b1e5ee19 HTTP/1.1
+PATCH http://localhost:5000/api/cars/6a47772e9a34183ab2fc3869 HTTP/1.1
 Content-Type: application/json
 
 {
-    "brand": "Patched car brand 2",
-    "model": "Patched car model 2",
-    "year": 1985,
-    "color": "Patched car color",
-    "engine_type": "Patched car engine type",
-    "bodywork_type": "Patched car bodywork type",
-    "gear_type": "Patched car gear type",
-    "new": true,
-    "type": "Wagon"
+    "year": 2023
 }
 
 ### Delete car
-DELETE http://localhost:5000/api/cars/6a463b4900922ab5616198f2 HTTP/1.1
+DELETE http://localhost:5000/api/cars/6a47772e9a34183ab2fc3869 HTTP/1.1

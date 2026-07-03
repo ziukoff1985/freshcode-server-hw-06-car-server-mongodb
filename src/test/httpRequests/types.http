@@ -12,11 +12,11 @@ POST http://localhost:5000/api/types HTTP/1.1
 Content-Type: application/json
 
 {
-    "type": "New type 2"
+    "type": "New type"
 }
 
 ### Patch type
-PATCH http://localhost:5000/api/types/6a46451b1fa4f1c27ca1a644 HTTP/1.1
+PATCH http://localhost:5000/api/types/6a4777d39a34183ab2fc386a HTTP/1.1
 Content-Type: application/json
 
 {
@@ -24,4 +24,4 @@ Content-Type: application/json
 }
 
 ### Delete type
-DELETE http://localhost:5000/api/types/6a46451b1fa4f1c27ca1a644 HTTP/1.1
+DELETE http://localhost:5000/api/types/6a4777d39a34183ab2fc386a HTTP/1.1

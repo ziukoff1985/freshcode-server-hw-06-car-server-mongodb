@@ -2,7 +2,7 @@ const Yup = require('yup');
 // ----------------------------------
 
 // General schemas
-const STRING_SCHEMA_REQUIRED = Yup.string();
+const STRING_SCHEMA_REQUIRED = Yup.string().required();
 const STRING_SCHEMA_NULLABLE = Yup.string().nullable();
 const NUMBER_SCHEMA_NULLABLE = Yup.number().nullable();
 const BOOLEAN_SCHEMA_NULLABLE = Yup.boolean().nullable();
@@ -14,6 +14,7 @@ const PAGINATION_VALIDATION_SCHEMA = Yup.object().shape({
 });
 
 // Entity schemas
+// Car
 const NEW_CAR_VALIDATION_SCHEMA = Yup.object().shape({
     brand: STRING_SCHEMA_REQUIRED,
     model: STRING_SCHEMA_REQUIRED,
@@ -40,6 +41,7 @@ const PATCH_CAR_VALIDATION_SCHEMA = Yup.object().shape({
     type: STRING_SCHEMA_NULLABLE,
 });
 
+// Type
 const NEW_TYPE_VALIDATION_SCHEMA = Yup.object().shape({
     type: STRING_SCHEMA_REQUIRED,
 });

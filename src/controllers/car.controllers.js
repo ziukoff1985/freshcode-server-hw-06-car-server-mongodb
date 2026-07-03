@@ -2,6 +2,7 @@ const createError = require('http-errors');
 const mongoose = require('mongoose');
 // --------------------------------
 const { Car, Type } = require('../models/index');
+const { deleteLogoFile } = require('../utils/deleteLogoFile');
 // --------------------------------
 
 class CarController {
@@ -170,6 +171,11 @@ class CarController {
                         count: 1,
                     },
                 },
+                {
+                    $sort: {
+                        count: -1,
+                    },
+                },
             ]);
 
             console.log(`Result is: ${JSON.stringify(stats, null, 2)}`);
@@ -211,6 +217,15 @@ class CarController {
             const { id } = req.params;
             const { body } = req;
 
+            if (!mongoose.Types.ObjectId.isValid(id)) {
+                return next(createError(400, 'Invalid Car ID format'));
+            }
+
+            const currentCar = await Car.findById(id);
+            if (!currentCar) {
+                return next(createError(404, 'Car not found'));
+            }
+
             if (body.type) {
                 const type = await Type.findOne({ type: body.type });
                 if (!type) {
@@ -219,13 +234,14 @@ class CarController {
                 body.typeId = type._id;
             }
 
+            // If new logo file uploaded - delete previously saved one
+            if (req.file && currentCar.logo) {
+                await deleteLogoFile(currentCar.logo);
+            }
+
             const updatedCar = await Car.findOneAndUpdate({ _id: id }, body, {
                 returnDocument: 'after',
             });
-
-            if (!updatedCar) {
-                return next(createError(404, 'Car not found'));
-            }
 
             console.log(
                 `Patched car is: ${JSON.stringify(updatedCar, null, 2)}`,
@@ -242,6 +258,10 @@ class CarController {
     async deleteCar(req, res, next) {
         try {
             const { id } = req.params;
+
+            if (!mongoose.Types.ObjectId.isValid(id)) {
+                return next(createError(400, 'Invalid Car ID format'));
+            }
 
             const deletedCar = await Car.findOneAndDelete({ _id: id });
             if (!deletedCar) {

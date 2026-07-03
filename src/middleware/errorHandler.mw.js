@@ -1,7 +1,18 @@
 const { ValidationError } = require('yup');
 // -------------------------------
-const validationErrorHandler = (err, req, res, next) => {
+const { deleteLogoFile } = require('../utils/deleteLogoFile');
+// -------------------------------
+
+const validationErrorHandler = async (err, req, res, next) => {
     if (err instanceof ValidationError) {
+        if (req.file) {
+            console.log(
+                `[Validation Shield] Cleaning up uploaded file: ${req.file.filename}`,
+            );
+            // Delete just uploaded logo file if validation error
+            await deleteLogoFile(req.file.filename);
+        }
+
         return res.status(400).send({
             errors: [
                 {
@@ -15,7 +26,15 @@ const validationErrorHandler = (err, req, res, next) => {
     next(err);
 };
 
-const errorHandler = (err, req, res, next) => {
+const errorHandler = async (err, req, res, next) => {
+    if (req.file) {
+        console.log(
+            `[Error Shield] Cleaning up uploaded file: ${req.file.filename}`,
+        );
+        // Delete just uploaded logo file if error happens
+        await deleteLogoFile(req.file.filename);
+    }
+
     if (res.headersSent) {
         return;
     }
