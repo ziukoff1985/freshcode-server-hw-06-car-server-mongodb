@@ -9,7 +9,7 @@ const validationErrorHandler = async (err, req, res, next) => {
             console.log(
                 `[Validation Shield] Cleaning up uploaded file: ${req.file.filename}`,
             );
-            // Delete just uploaded logo file if validation error
+            // Delete just uploaded logo file if validation error happens
             await deleteLogoFile(req.file.filename);
         }
 

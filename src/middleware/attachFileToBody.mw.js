@@ -1,4 +1,4 @@
-/**
+/** If file uploaded, attach file name to body
  * @param {string} fieldName - Field name to add file to body
  */
 const attachFileToBody = (fieldName) => (req, res, next) => {

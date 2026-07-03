@@ -145,6 +145,7 @@ class CarController {
         }
     }
 
+    // Get cars stats by type
     async getCarsStatsByType(req, res, next) {
         try {
             const stats = await Car.aggregate([
