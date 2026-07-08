@@ -18,44 +18,59 @@ const PORT = process.env.PORT || 5000;
 const HOST = process.env.HOST_NAME || '127.0.0.1';
 const server = http.createServer(app);
 
-// Check connection to DB
+const { Car, Type } = dbMongo;
+
+// Seed function for DB filling
+const seedDatabase = async () => {
+    try {
+        // Clean DB if it already exists
+        await Type.deleteMany({});
+        await Car.deleteMany({});
+
+        // Create Types collection
+        const createdTypes = await Type.create(types);
+        console.log('Collection Types have been created successfully');
+
+        // Object for type names and their ObjectIds mapping
+        const typeMapping = {};
+        createdTypes.forEach((t) => {
+            typeMapping[t.type] = t._id;
+        });
+
+        // Modify the cars array to include correct typeIds
+        const carsWithCorrectIds = cars.map((car) => {
+            const realTypeId = typeMapping[car.bodywork_type];
+
+            return {
+                ...car,
+                typeId: realTypeId,
+            };
+        });
+
+        // Create Cars collection
+        await Car.create(carsWithCorrectIds);
+        console.log(
+            'Collection Cars have been created successfully with correct relationships!',
+        );
+    } catch (error) {
+        console.error('Error seeding database:', error);
+    }
+};
+
+// Connect to DB and seed it
 mongoose
     .connect(`mongodb://${config.host}:${config.port}/${config.dbName}`)
-    .then(() => {
+    .then(async () => {
         console.log(
             `Connection to DB <<<${config.dbName.toUpperCase()}>>> has been established successfully`,
         );
+
+        // ! Uncomment to seed DB
+        // await seedDatabase();
     })
     .catch((error) => {
         console.error('Unable to connect to the database:', error.message);
     });
-
-// Create collections with data
-const { Car, Type } = dbMongo;
-
-// Create types
-const createTypes = async () => {
-    try {
-        await Type.create(types);
-        console.log('Types has been created successfully');
-    } catch (error) {
-        console.error(error);
-    }
-};
-
-// createTypes();
-
-// Create cars
-const createCars = async () => {
-    try {
-        await Car.create(cars);
-        console.log('Cars has been created successfully');
-    } catch (error) {
-        console.error(error);
-    }
-};
-
-// createCars();
 
 // Start server
 server.listen(PORT, HOST, () => {

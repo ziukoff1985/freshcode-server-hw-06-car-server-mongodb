@@ -20,7 +20,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966ee',
+        typeId: null,
     },
     {
         brand: 'Toyota',
@@ -32,7 +32,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966ed',
+        typeId: null,
     },
     {
         brand: 'BMW',
@@ -44,7 +44,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: false,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966ee',
+        typeId: null,
     },
     {
         brand: 'Honda',
@@ -56,7 +56,7 @@ module.exports.cars = [
         gear_type: 'Manual',
         new: false,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966ef',
+        typeId: null,
     },
     {
         brand: 'Mercedes-Benz',
@@ -68,7 +68,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966ed',
+        typeId: null,
     },
     {
         brand: 'Ford',
@@ -80,7 +80,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966f2',
+        typeId: null,
     },
     {
         brand: 'Audi',
@@ -92,7 +92,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: false,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966f0',
+        typeId: null,
     },
     {
         brand: 'Tesla',
@@ -104,7 +104,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966ed',
+        typeId: null,
     },
     {
         brand: 'Hyundai',
@@ -116,7 +116,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966ee',
+        typeId: null,
     },
     {
         brand: 'Chevrolet',
@@ -128,7 +128,7 @@ module.exports.cars = [
         gear_type: 'Manual',
         new: true,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966f1',
+        typeId: null,
     },
     {
         brand: 'Volkswagen',
@@ -140,7 +140,7 @@ module.exports.cars = [
         gear_type: 'Manual',
         new: false,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966ef',
+        typeId: null,
     },
     {
         brand: 'Lexus',
@@ -152,7 +152,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: false,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966ee',
+        typeId: null,
     },
     {
         brand: 'Porsche',
@@ -164,7 +164,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966f0',
+        typeId: null,
     },
     {
         brand: 'Chrysler',
@@ -176,7 +176,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: false,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966f3',
+        typeId: null,
     },
     {
         brand: 'Mazda',
@@ -188,7 +188,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: false,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966ee',
+        typeId: null,
     },
     {
         brand: 'Nissan',
@@ -200,7 +200,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966ef',
+        typeId: null,
     },
     {
         brand: 'Subaru',
@@ -212,7 +212,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966f4',
+        typeId: null,
     },
     {
         brand: 'Jaguar',
@@ -224,7 +224,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: false,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966f1',
+        typeId: null,
     },
     {
         brand: 'Kia',
@@ -236,7 +236,7 @@ module.exports.cars = [
         gear_type: 'Automatic',
         new: true,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966ee',
+        typeId: null,
     },
     {
         brand: 'Fiat',
@@ -248,6 +248,6 @@ module.exports.cars = [
         gear_type: 'Manual',
         new: false,
         logo: null,
-        typeId: '6a43a714eaab2dc3149966ef',
+        typeId: null,
     },
 ];
